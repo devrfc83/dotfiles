@@ -1,0 +1,293 @@
+// Configuración de Zed (~/.config/zed/settings.json, enlace a este archivo). Los
+// cambios hechos desde la interfaz se escriben aquí. Guía de uso: README.md.
+{
+  // ── Tema e iconos ────────────────────────────────────────────────────────────
+  // Aura Dark (extensión aura-theme) sin bordes: los bordes y los fondos de los
+  // paneles toman el color del editor (ver theme_overrides). Solo el panel con
+  // el foco lleva un borde tenue, para saber dónde se está escribiendo.
+  "cli_default_open_behavior": "existing_window",
+  "theme": {
+    "mode": "dark",
+    "light": "Aura Dark",
+    "dark": "Aura Dark",
+  },
+  "icon_theme": {
+    "mode": "dark",
+    "light": "Warm Charmed Icons",
+    "dark": "Warm Charmed Icons",
+  },
+  "theme_overrides": {
+    "Aura Dark": {
+      "border": "#15141b",
+      "border.variant": "#15141b",
+      "border.focused": "#15141b",
+      "pane.focused_border": "#15141b",
+      "panel.focused_border": "#4e466e",
+      "panel.background": "#15141b",
+      "title_bar.background": "#15141b",
+      "tab_bar.background": "#15141b",
+      "tab.inactive_background": "#15141b",
+      "status_bar.background": "#15141b",
+      "toolbar.background": "#15141b",
+      "scrollbar.track.border": "#15141b",
+      "players": [{ "cursor": "#bd9dff" }],
+      // Terminal integrado: la paleta Dracula de Ptyxis (scripts/lib/dracula.palette)
+      "terminal.ansi.black": "#21222c",
+      "terminal.ansi.red": "#ff5555",
+      "terminal.ansi.green": "#50fa7b",
+      "terminal.ansi.yellow": "#f1fa8c",
+      "terminal.ansi.blue": "#bd93f9",
+      "terminal.ansi.magenta": "#ff79c6",
+      "terminal.ansi.cyan": "#8be9fd",
+      "terminal.ansi.white": "#f8f8f2",
+      "terminal.ansi.bright_black": "#6272a4",
+      "terminal.ansi.bright_red": "#ff6e6e",
+      "terminal.ansi.bright_green": "#69ff94",
+      "terminal.ansi.bright_yellow": "#ffffa5",
+      "terminal.ansi.bright_blue": "#d6acff",
+      "terminal.ansi.bright_magenta": "#ff92df",
+      "terminal.ansi.bright_cyan": "#a4ffff",
+      "terminal.ansi.bright_white": "#ffffff",
+      // Colores de sintaxis del editor (Aura Dark con acentos Tango)
+      "syntax": {
+        "comment": { "color": "#888a85", "font_style": "italic" },
+        "comment.doc": { "color": "#888a85", "font_style": "italic" },
+        "keyword": { "color": "#729fcf" },
+        "string": { "color": "#8ae234" },
+        "number": { "color": "#fcaf3e" },
+        "type": { "color": "#ad7fa8" },
+        "function": { "color": "#fce94f" },
+      },
+    },
+  },
+
+  // ── Fuentes ──────────────────────────────────────────────────────────────────
+  // Interfaz: Aptos. Editor, agente y terminal: JetBrainsMono Nerd Font
+  // Mono, con ligaduras (=> != >= ->) y los iconos Nerd alineados a la cuadrícula.
+  "ui_font_family": "Aptos",
+  "ui_font_size": 16,
+  "buffer_font_family": "JetBrainsMono Nerd Font Mono",
+  "buffer_font_fallbacks": ["EnvyCodeR Nerd Font Mono"],
+  "buffer_font_size": 14,
+  "buffer_font_features": { "calt": true },
+  "buffer_line_height": "comfortable",
+  "agent_buffer_font_size": 14,
+
+  // ── Atajos y Vim ─────────────────────────────────────────────────────────────
+  // Atajos de VSCode. Vim empieza apagado: Ctrl+Alt+V lo activa y desactiva
+  // (keymap.json).
+  "base_keymap": "VSCode",
+  "vim_mode": false,
+  "vim": {
+    "use_system_clipboard": "always",
+    "use_smartcase_find": true,
+  },
+  // Ventanita con los atajos posibles al empezar una combinación (Ctrl+K …)
+  "which_key": { "enabled": true },
+  // Snippets (React, de zed/snippets) primero en el autocompletado, antes que
+  // las sugerencias del servidor de lenguaje
+  "snippet_sort_order": "top",
+
+  // ── Distribución: archivos a la izquierda, agente a la derecha ───────────────
+  "project_panel": {
+    "folder_indicator": "icon",
+    "dock": "left",
+    "default_width": 260,
+    "entry_spacing": "comfortable",
+    "auto_reveal_entries": true,
+    "auto_fold_dirs": true,
+    "git_status": true,
+    "file_icons": true,
+    "scrollbar": { "show": "never" },
+    "indent_guides": { "show": "always" },
+  },
+  "outline_panel": { "dock": "left", "button": false },
+  "git_panel": { "dock": "left" },
+  "collaboration_panel": { "dock": "left", "button": false },
+  "agent": {
+    "default_model": {
+      "provider": "google",
+      "model": "gemini-4-hydrogen",
+      "enable_thinking": true,
+      "effort": "high"
+    },
+    "threads_sidebar": {
+      "default_width": 240.0,
+      "position": "right"
+    },
+    "dock": "right",
+    "default_width": 480,
+  },
+  "terminal": {
+    "dock": "bottom",
+    "font_family": "JetBrainsMono Nerd Font Mono",
+    "font_fallbacks": ["EnvyCodeR Nerd Font Mono"],
+    "font_size": 14,
+    "line_height": "standard",
+    "copy_on_select": false,
+    "toolbar": { "breadcrumbs": false },
+  },
+
+  // ── Editor limpio ────────────────────────────────────────────────────────────
+  "minimap": { "show": "never" },
+  "toolbar": {
+    "breadcrumbs": false,
+    "quick_actions": false,
+    "selections_menu": false,
+    "agent_review": true,
+    "code_actions": false,
+  },
+  "tab_bar": {
+    "show": true,
+    "show_nav_history_buttons": false,
+    "show_tab_bar_buttons": false,
+  },
+  "tabs": {
+    "file_icons": true,
+    "git_status": true,
+    "close_position": "right",
+    "show_close_button": "hover",
+    "show_diagnostics": "errors",
+  },
+  "gutter": {
+    "line_numbers": true,
+    "runnables": true,
+    "breakpoints": true,
+    "folds": true,
+    "min_line_number_digits": 3,
+  },
+  "scrollbar": {
+    "show": "auto",
+    "cursors": false,
+    "selected_symbol": false,
+    "selected_text": false,
+    "search_results": true,
+    "diagnostics": "error",
+    "git_diff": true,
+  },
+  "indent_guides": { "enabled": true, "coloring": "fixed" },
+  "inlay_hints": { "enabled": false },
+  "sticky_scroll": { "enabled": false },
+  "show_whitespaces": "selection",
+  "current_line_highlight": "gutter",
+  "cursor_blink": false,
+  "scroll_beyond_last_line": "one_page",
+  // Barra de título del sistema (GNOME) en lugar de la propia de Zed
+  "window_decorations": "server",
+  // Barra de título interna con proyecto y rama; sin menú de usuario ni avisos
+  "title_bar": {
+    "show_project_items": true,
+    "show_branch_name": true,
+    "show_user_menu": false,
+    "show_onboarding_banner": false,
+    "show_user_picture": false,
+    "show_sign_in": false,
+    "show_menus": false,
+  },
+  "status_bar": {
+    "active_language_button": true,
+    "cursor_position_button": true,
+  },
+  "debugger": { "dock": "bottom", "button": false },
+  // Ctrl+P más ancho; márgenes para «toggle centered layout» (código al centro)
+  "file_finder": { "modal_max_width": "large" },
+  "centered_layout": { "left_padding": 0.15, "right_padding": 0.15 },
+
+  // ── IA: Google Antigravity, Claude Code y opencode vía ACP, sin sugerencias ──
+  "agent_servers": {
+    "antigravity-acp": {
+      "default_config_options": {
+        "thinking_level": "high"
+      },
+      "type": "registry"
+    },
+    "claude-acp": {
+      "default_config_options": {
+        "model": "sonnet"
+      },
+      "type": "registry"
+    },
+    "opencode": {
+      "type": "registry"
+    },
+  },
+  "show_edit_predictions": false,
+
+  // ── Sesión ───────────────────────────────────────────────────────────────────
+  "restore_on_startup": "empty_tab",
+  // Guardar solo un segundo después de dejar de escribir (y formatear al guardar)
+  "autosave": { "after_delay": { "milliseconds": 1000 } },
+  "session": { "trust_all_worktrees": true },
+
+  // ── Longitud de línea (la de editorconfig: 132; Markdown y Dart: 80) ─────────
+  // Guía y ajuste visual en la misma columna. El .editorconfig del proyecto manda.
+  "preferred_line_length": 132,
+  "wrap_guides": [132],
+  "soft_wrap": "bounded",
+
+  // ── Formato al guardar ───────────────────────────────────────────────────────
+  // React (JSX/TSX), JS, TS, CSS, HTML, JSON, YAML: Prettier integrado en Zed
+  // (usa el .prettierrc del proyecto). Rust: rustfmt. Go: gofmt. Python: Ruff.
+  "format_on_save": "on",
+  "ensure_final_newline_on_save": true,
+  "remove_trailing_whitespace_on_save": true,
+
+  "languages": {
+    "Markdown": {
+      "preferred_line_length": 80,
+      "wrap_guides": [80],
+      "remove_trailing_whitespace_on_save": false,
+    },
+    "Dart": {
+      "preferred_line_length": 80,
+      "wrap_guides": [80],
+    },
+    // PHP: Intelephense (sin phpactor). Formato con el Pint del proyecto
+    // (vendor/bin/pint, lee pint.json); sin Pint, deja el archivo como está.
+    "PHP": {
+      "language_servers": ["intelephense", "!phpactor", "..."],
+      "formatter": {
+        "external": {
+          "command": "bash",
+          "arguments": [
+            "-c",
+            "f=$(mktemp --suffix=.php); cat > \"$f\"; [ -x vendor/bin/pint ] && vendor/bin/pint --quiet \"$f\" >/dev/null 2>&1; cat \"$f\"; rm -f \"$f\"",
+          ],
+        },
+      },
+    },
+    // Python: basedpyright (tipos) y Ruff (lint y formato)
+    "Python": {
+      "language_servers": ["basedpyright", "ruff", "!pyright", "!pylsp", "!ty", "..."],
+      "formatter": { "language_server": { "name": "ruff" } },
+    },
+  },
+
+  // ── Extensiones que Zed instala solo al abrirse ──────────────────────────────
+  // Rust, Python, Go, JS/TS, CSS, JSON, YAML y Tailwind vienen con Zed.
+  "auto_install_extensions": {
+    "aura-theme": true,
+    "charmed-icons": true,
+    "php": true,
+    "blade": true,
+    "dart": true,
+    "html": true,
+    "emmet": true,
+    "sql": true,
+    "toml": true,
+    "xml": true,
+    "vala": true,
+    "dockerfile": true,
+    "docker-compose": true,
+    "env": true,
+    "make": true,
+    "bruno": true,
+    "git-firefly": true,
+  },
+
+  // ── Telemetría ───────────────────────────────────────────────────────────────
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+  },
+}

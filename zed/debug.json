@@ -1,0 +1,8 @@
+[
+  {
+    "label": "PHP: escuchar a Xdebug",
+    "adapter": "Xdebug",
+    "request": "launch",
+    "port": 9003
+  }
+]

@@ -1,0 +1,4 @@
+appindicatorsupport@rgcjonas.gmail.com
+apps-menu@gnome-shell-extensions.gcampax.github.com
+dash-to-dock@micxgx.gmail.com
+just-perfection-desktop@just-perfection
