@@ -1,0 +1,10 @@
+// Atajos propios de Zed (~/.config/zed/keymap.json, enlace a este archivo). Se
+// suman a los de VSCode (base_keymap en settings.json).
+[
+  {
+    // Activar y desactivar Vim desde cualquier parte
+    "bindings": {
+      "ctrl-alt-v": "workspace::ToggleVimMode",
+    },
+  },
+]
