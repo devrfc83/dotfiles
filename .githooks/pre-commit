@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Antes de cada commit: flowmark formatea el Markdown que está en el stage y lo vuelve a
+# agregar; después, scripts/lint.sh (ShellCheck, shfmt, zsh, tmux, systemd,
+# gitconfig, JSON, paleta, Markdown, enlaces y secretos) y, sólo si packages.txt
+# está en el stage, scripts/check-packages.sh (consulta los repositorios: un
+# paquete mal escrito haría fallar todo el dnf install).
+# Lo activa scripts/dotfiles-install.sh con core.hooksPath. Para saltarlo en un
+# commit puntual: git commit --no-verify.
+
+repo_root="$(git rev-parse --show-toplevel)"
+
+cd "${repo_root}"
+
+# Los archivos con cambios fuera del stage no se tocan (git add los agregaría
+# enteros): si les falta formato, lo informa lint.sh
+PATH="${PATH}:${HOME}/.local/bin"
+if command -v flowmark >/dev/null 2>&1; then
+  md_files=()
+  while IFS= read -r -d '' file; do
+    if git diff --quiet -- "${file}"; then
+      md_files+=("${file}")
+    fi
+  done < <(git diff --cached --name-only --diff-filter=ACMR -z -- '*.md' '*.md.template')
+  if ((${#md_files[@]} > 0)); then
+    flowmark --auto --force-exclude "${md_files[@]}"
+    git add -- "${md_files[@]}"
+  fi
+fi
+
+bash "${repo_root}/scripts/lint.sh"
+
+if ! git diff --cached --quiet -- packages.txt; then
+  bash "${repo_root}/scripts/check-packages.sh"
+fi

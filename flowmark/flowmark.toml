@@ -1,0 +1,20 @@
+# Configuración de flowmark, el formateador de Markdown (~/.flowmark.toml y
+# .flowmark.toml de este repositorio, enlaces a este archivo). flowmark la busca
+# desde el directorio actual hacia arriba, así que vale para todo lo que esté
+# bajo $HOME, salvo en los proyectos que tengan la suya.
+#
+# En archivos se usa «flowmark --auto» (alias mdfmt), que de aquí sólo toma width.
+# Las demás opciones son las mismas que fija --auto: las necesitan Vim y Zed, que
+# le pasan el texto por la entrada estándar, para dar el mismo resultado.
+[formatting]
+# Sin límite: cada párrafo va en una sola línea, y el ajuste en pantalla lo hace el
+# editor (zed/settings.json, vim/vimrc)
+width = 0
+# Cortar las líneas por frases (sin efecto con width = 0, también con --auto)
+semantic = false
+# Arreglos seguros, como quitar la negrita de los títulos
+cleanups = true
+# Comillas curvas y el carácter de puntos suspensivos, fuera del código
+smartquotes = true
+ellipses = true
+list-spacing = "preserve"
